@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>PawFinder — Rescue Statistics</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="hd">
+          <button
+            class="brand"
+            onclick="toStart()"
+            aria-label="PawFinder home"
+          >
+            <span data-logo="32"></span>PawFinder
+          </button>
+          <nav>
+            <a onclick="toStart()"><i data-i="house"></i>Home</a
+            ><a onclick="go('home', 'about')"><i data-i="info"></i>About Us</a
+            ><a onclick="go('stats')"
+              ><i data-i="chart-no-axes-combined"></i>Rescue Statistics</a
+            ><a id="navacct" onclick="navAcct()"></a
+            ><button class="btn" onclick="go('report')">
+              <i data-i="file-plus-2"></i>Report a Case
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page" id="stats">
+        <div class="wrap">
+          <h1>Animal Rescue Analytics Dashboard</h1>
+          <div class="note">
+            Demonstration data only — a generated sample dataset, not real field
+            data. The same dataset feeds every chart, the map, and the table
+            below.
+          </div>
+          <div class="bar">
+            <b>Period:</b>
+            <div class="seg" id="pseg"></div>
+          </div>
+          <div class="s4" id="s4"></div>
+          <div class="dg">
+            <div class="card wide">
+              <h3>Reported Cases Over Time</h3>
+              <div class="chartc">
+                <canvas
+                  id="cLine"
+                  role="img"
+                  aria-label="Reported and rescued cases over time"
+                ></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Areas with the Highest Number of Reports</h3>
+              <small class="muted">Click a bar to focus the map on that area.</small
+              >
+              <div class="chartc tall">
+                <canvas id="cBar"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Animal Case Status Distribution</h3>
+              <div class="chartc short">
+                <canvas id="cDon"></canvas>
+              </div>
+              <div id="donLg" class="lg"></div>
+            </div>
+            <div class="card wide" id="dmapcard">
+              <h3>Geographic Case Distribution</h3>
+              <div class="bar">
+                <div class="seg" id="mseg">
+                  <button class="on" onclick="setMode('heat')">Heatmap</button
+                  ><button onclick="setMode('mk')">Individual Cases</button>
+                </div>
+                <select id="fs" onchange="drawD()" aria-label="Status">
+                  <option value="">All statuses</option>
+                  <option value="Urgent">Urgent Assistance Needed</option>
+                  <option value="Needs Assistance">Needs Assistance</option>
+                  <option value="Rescue in Progress">Rescue in Progress</option>
+                  <option value="Rescued">Successfully Rescued</option></select
+                ><select id="ft" onchange="drawD()" aria-label="Animal type">
+                  <option value="">All animals</option>
+                  <option>Dog</option>
+                  <option>Cat</option>
+                  <option>Other</option></select
+                ><select id="fc" onchange="drawD()" aria-label="Condition">
+                  <option value="">All conditions</option>
+                  <option>Injured</option>
+                  <option>Sick</option>
+                  <option>Abandoned</option>
+                  <option>Stray</option>
+                  <option>Malnourished</option></select
+                ><button class="btn o" onclick="resetD()">Reset view</button
+                ><span id="dcount" class="tag"></span>
+              </div>
+              <div id="dsel"></div>
+              <div class="mapbox" id="dmap"></div>
+              <div class="lg">
+                <b>Heat intensity:</b
+                ><span><i class="c-low"></i>Lower</span
+                ><span><i class="c-mid"></i>Moderate</span
+                ><span><i class="c-high"></i>Higher</span>
+              </div>
+              <div class="lg">
+                <b>Case status:</b
+                ><span
+                  ><i class="c-red"></i>Urgent Assistance
+                  Needed</span
+                ><span
+                  ><i class="c-yel"></i>Needs Assistance</span
+                ><span
+                  ><i class="c-blu"></i>Rescue in
+                  Progress</span
+                ><span
+                  ><i class="c-grn"></i>Successfully
+                  Rescued</span
+                >
+              </div>
+            </div>
+            <div class="card">
+              <h3>Reported Animal Types</h3>
+              <div class="chartc"><canvas id="cType"></canvas></div>
+            </div>
+            <div class="card">
+              <h3>Recent Animal Reports</h3>
+              <small class="muted">Public fields only. Select a row to locate the case on the
+                map.</small
+              >
+              <div class="tw"><table id="rtab"></table></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <div class="wrap">
+          <div>
+            <b class="foot-brand"><span data-logo="24" data-c="#F1EBDD"></span>PawFinder</b
+            ><br /><i>Every Paw Deserves to Be Found.</i><br /><small
+              >Contact: info@pawfinder.example (placeholder)</small
+            >
+          </div>
+          <div>
+            <a onclick="toStart()">Home</a
+            ><a onclick="go('report')">Report a Case</a
+            ><a onclick="go('home', 'about')">About Us</a
+            ><a onclick="go('stats')">Rescue Statistics</a>
+          </div>
+          <div>
+            <a onclick="toStart()">Switch account type</a
+            ><small
+              >© 2026 PawFinder — Thesis prototype. Sample data only.</small
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
