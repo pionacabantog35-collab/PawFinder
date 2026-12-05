@@ -194,7 +194,7 @@ button:focus-visible { outline: 3px solid #9fd3b6; }
 .sc small { margin-top: auto; color: var(--gray); }
 
 /* dashboard and map */
-.dg { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+.dg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin: 16px 0; }
 .wide { grid-column: 1/-1; }
 .chartc { position: relative; height: 260px; }
 .mapbox { height: 620px; border-radius: 18px; border: 1px solid #e2dcc9; overflow: hidden; }
@@ -315,6 +315,7 @@ footer a { color: #d8e6dd; display: block; cursor: pointer; }
 @media (max-width: 640px) { .rg { grid-template-columns: 1fr; } }
 @media (max-width: 800px) {
   .dg, .hero, .side, .g2, .auth, .auth.wide { grid-template-columns: 1fr; }
+  .dg { grid-template-columns: minmax(0, 1fr); }
   .ap, .af { padding: 24px; }
   .mapbox { height: 400px; }
   nav { margin-left: 0; }
