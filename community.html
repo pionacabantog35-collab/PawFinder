@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>PawFinder — Community</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="hd">
+          <button
+            class="brand"
+            onclick="toStart()"
+            aria-label="PawFinder home"
+          >
+            <span data-logo="32"></span>PawFinder
+          </button>
+          <nav>
+            <a onclick="toStart()"><i data-i="house"></i>Home</a
+            ><a onclick="go('home', 'about')"><i data-i="info"></i>About Us</a
+            ><a onclick="go('stats')"
+              ><i data-i="chart-no-axes-combined"></i>Rescue Statistics</a
+            ><a id="navacct" onclick="navAcct()"></a
+            ><button class="btn" onclick="go('report')">
+              <i data-i="file-plus-2"></i>Report a Case
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page" id="home">
+        <div class="wrap">
+          <div class="hero">
+            <div>
+              <h1>Help Us Find and Rescue Animals in Need.</h1>
+              <p>
+                Report injured, abandoned, sick, or stray animals in your
+                community. Help organize rescue reports and connect communities
+                with animal welfare organizations.
+              </p>
+              <div class="bar">
+                <button class="btn" onclick="go('report')">
+                  <i data-i="file-plus-2"></i>Report an Animal</button
+                ><button
+                  class="btn o"
+                  onclick="
+                    document
+                      .getElementById('mapsec')
+                      .scrollIntoView({ behavior: 'smooth' })
+                  "
+                >
+                  <i data-i="map-pinned"></i>Explore Rescue Map
+                </button>
+              </div>
+            </div>
+            <div class="center" aria-hidden="true">
+              <span data-logo="150"></span>
+            </div>
+          </div>
+          <div id="statcards" hidden></div>
+          <div id="mapsec">
+            <h2>Animal Rescue Case Map</h2>
+            <p class="muted">
+              Explore reported animal cases and identify areas where animals may
+              need assistance.
+            </p>
+            <div class="bar">
+              <input
+                id="msearch"
+                placeholder="Search a location (e.g. Quezon City, Cebu, Davao)"
+                aria-label="Search location"
+              /><button class="btn" onclick="searchLoc()">
+                <i data-i="search"></i>Search</button
+              ><label><input type="checkbox" id="lh" checked />
+                Heatmap</label
+              ><label><input type="checkbox" id="lm" /> Case
+                markers</label
+              ><button class="btn o" onclick="resetMap()">Reset view</button>
+            </div>
+            <div
+              class="mapbox"
+              id="homemap"
+              role="application"
+              aria-label="Animal rescue case map"
+            ></div>
+            <div class="lg">
+              <b>Heat intensity:</b
+              ><span><i class="c-low"></i>Low</span
+              ><span><i class="c-mid"></i>Moderate</span
+              ><span><i class="c-high"></i>High</span>
+            </div>
+            <div class="lg">
+              <b>Case status:</b
+              ><span
+                ><i class="c-red"></i>Urgent Assistance
+                Needed</span
+              ><span
+                ><i class="c-yel"></i>Needs Assistance</span
+              ><span
+                ><i class="c-blu"></i>Rescue in Progress</span
+              ><span
+                ><i class="c-grn"></i>Successfully
+                Rescued</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="acct">
+        <div class="wrap">
+          <div id="ahead"></div>
+          <div class="tb" id="atabs"></div>
+          <div id="acctv"></div>
+        </div>
+      </section>
+      <section class="page" id="report">
+        <div class="wrap">
+          <div class="ph">
+            <button class="btn o sm" onclick="toStart()">
+              <i data-i="arrow-left"></i>Back to Home
+            </button>
+            <h1>Report an Animal in Need</h1>
+            <p>
+              Provide the information below to help document the animal's
+              situation and location.
+            </p>
+          </div>
+          <div class="steps" data-s="0"></div>
+          <form id="rform" class="fm" novalidate onsubmit="return false;">
+            <div class="fs">
+              <div class="fh">
+                <span class="fn">1</span>
+                <div>
+                  <h3>Animal Information</h3>
+                  <p>
+                    Tell us what kind of animal it is and what you observed.
+                  </p>
+                </div>
+              </div>
+              <div class="g2">
+                <div>
+                  <label class="req" for="atype">Animal type</label
+                  ><select id="atype">
+                    <option value="">Select…</option>
+                    <option>Dog</option>
+                    <option>Cat</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="err" id="e_atype"></div>
+                </div>
+                <div>
+                  <label class="req" for="count">Number of animals</label
+                  ><input id="count" type="number" min="1" value="1" />
+                  <div class="err" id="e_count"></div>
+                </div>
+                <div>
+                  <label for="age">Estimated age</label
+                  ><select id="age">
+                    <option>Unknown</option>
+                    <option>Young</option>
+                    <option>Adult</option>
+                    <option>Senior</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="req" for="cond"
+                    >Primary observed condition</label
+                  ><select id="cond">
+                    <option value="">Select…</option>
+                    <option>Injured</option>
+                    <option>Sick</option>
+                    <option>Abandoned</option>
+                    <option>Stray</option>
+                    <option>Trapped</option>
+                    <option>Malnourished</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="err" id="e_cond"></div>
+                </div>
+              </div>
+              <label class="req" for="desc">Animal description</label
+              ><textarea
+                id="desc"
+                rows="3"
+                placeholder="Color, size, behavior…"
+              ></textarea>
+              <div class="err" id="e_desc"></div>
+            </div>
+            <div class="fs">
+              <div class="fh">
+                <span class="fn">2</span>
+                <div>
+                  <h3>Location</h3>
+                  <p>
+                    Approximate location only. No need to share your home
+                    address.
+                  </p>
+                </div>
+              </div>
+              <div class="g2">
+                <div>
+                  <label class="req" for="street"
+                    >Street address or landmark</label
+                  ><input id="street" />
+                  <div class="err" id="e_street"></div>
+                </div>
+                <div><label for="brgy">Barangay</label><input id="brgy" /></div>
+                <div>
+                  <label class="req" for="city">City or municipality</label
+                  ><input id="city" />
+                  <div class="err" id="e_city"></div>
+                </div>
+                <div><label for="prov">Province</label><input id="prov" /></div>
+              </div>
+              <p class="hint">
+                Click the map to drop a pin at the animal's approximate
+                location; drag the pin to correct it. You don't need to share
+                your own home address.
+              </p>
+              <div class="mapbox" id="repmap"></div>
+              <div class="err" id="e_loc"></div>
+            </div>
+            <div class="fs">
+              <div class="fh">
+                <span class="fn">3</span>
+                <div>
+                  <h3>Animal Photos</h3>
+                  <p>
+                    A clear photo helps organizations assess the situation (JPG
+                    or PNG).
+                  </p>
+                </div>
+              </div>
+              <div
+                class="drop"
+                id="drop"
+                tabindex="0"
+                role="button"
+                aria-label="Upload photo"
+              >
+                <i data-i="image-plus" data-s="32"></i><br />Drag & drop a JPG
+                or PNG here (max 5 MB)<br /><br /><button
+                  type="button"
+                  class="btn o"
+                  onclick="file.click()"
+                >
+                  Browse Files
+                </button>
+              </div>
+              <input
+                type="file"
+                id="file"
+                accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                hidden
+              />
+              <div class="err" id="e_photo"></div>
+              <div id="prev"></div>
+            </div>
+            <div class="fs">
+              <div class="fh">
+                <span class="fn">4</span>
+                <div>
+                  <h3>Your Details</h3>
+                  <p>Used for follow-up only and never shown publicly.</p>
+                </div>
+              </div>
+              <div class="g2">
+                <div>
+                  <label class="req" for="rname">Name or display name</label
+                  ><input id="rname" />
+                  <div class="err" id="e_rname"></div>
+                </div>
+                <div>
+                  <label class="req" for="rcon">Contact number or email</label
+                  ><input id="rcon" />
+                  <div class="err" id="e_rcon"></div>
+                </div>
+              </div>
+              <label for="rnotes">Additional notes (optional)</label
+              ><textarea id="rnotes" rows="2"></textarea>
+              <div class="note">
+                <i data-i="lock"></i> Privacy: your contact details are stored
+                for the prototype only and should not be displayed publicly.
+              </div>
+            </div>
+            <div class="bar fa">
+              <button
+                type="button"
+                class="btn o"
+                onclick="document.getElementById('dlg').showModal()"
+              >
+                Cancel</button
+              ><button type="button" class="btn o" onclick="saveDraft()">
+                Save Draft</button
+              ><button type="button" class="btn" onclick="submitReport()">
+                Submit Report
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="page" id="assess">
+        <div class="wrap">
+          <div class="steps" data-s="1"></div>
+          <h1>Animal Condition Assessment</h1>
+          <p class="muted">
+            Answer these questions based on what you can safely observe. Do not
+            approach or handle an animal if doing so could put you at risk.
+          </p>
+          <div class="card asum" id="asum"></div>
+          <div class="card">
+            <div id="qs"></div>
+            <label for="anotes">Additional notes</label
+            ><textarea id="anotes" rows="2"></textarea>
+            <div id="ares"></div>
+            <div class="bar between">
+              <button class="btn o" onclick="go('report')">
+                Back to Report</button
+              ><span
+                ><button class="btn o" onclick="go('orgs')">
+                  Find Nearby Rescue Organizations
+                </button>
+                <button class="btn" onclick="submitAssess()">
+                  Submit Assessment
+                </button></span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="orgs">
+        <div class="wrap">
+          <div class="steps" data-s="2"></div>
+          <h1>Find Nearby Rescue Organizations</h1>
+          <p class="muted">
+            Explore animal welfare organizations and rescue groups that may be
+            able to assist with your reported case.
+          </p>
+          <div class="note">
+            All organizations below are fictional sample entries for
+            demonstration — not real contacts or verified distances.
+          </div>
+          <div class="side">
+            <div>
+              <div class="bar">
+                <input
+                  id="osearch"
+                  placeholder="Search organizations"
+                  aria-label="Search organizations"
+                />
+              </div>
+              <div class="bar">
+                <select id="ofilter" aria-label="Filter type">
+                  <option value="">All types</option>
+                  <option>Animal Rescue</option>
+                  <option>Animal Welfare Organization</option>
+                  <option>Animal Shelter</option>
+                  <option>Veterinary Clinic</option></select
+                ><select id="osort">
+                  <option value="d">Sort: distance</option>
+                  <option value="n">Sort: name</option>
+                </select>
+              </div>
+              <div class="olist" id="olist"></div>
+            </div>
+            <div>
+              <div class="mapbox" id="orgmap"></div>
+              <div class="lg">
+                <span
+                  ><i class="c-red"></i>Reported Animal
+                  Case</span
+                ><span
+                  ><i class="c-blu"></i>Rescue
+                  Organization</span
+                >
+              </div>
+              <div class="lg">
+                <b>Case status:</b
+                ><span><i class="c-red"></i>Urgent</span
+                ><span
+                  ><i class="c-yel"></i>Needs Assistance</span
+                ><span><i class="c-blu"></i>In Progress</span
+                ><span><i class="c-grn"></i>Rescued</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="bar between mt">
+            <button class="btn o" onclick="go('assess')">
+              Back to Assessment</button
+            ><span
+              ><button class="btn o" onclick="go('summary')">
+                View Report Summary
+              </button>
+              <button class="btn" onclick="go('summary')">Finish</button></span
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="summary">
+        <div class="wrap">
+          <div class="steps" data-s="3"></div>
+          <h1>Report Summary</h1>
+          <div class="note ok">
+            Your animal report has been recorded in the PawFinder prototype.
+          </div>
+          <div class="card" id="sumbody"></div>
+          <div class="bar mt">
+            <button class="btn" onclick="go('home')">Return to Dashboard</button
+            ><button class="btn o" onclick="viewCase()">View Case on Map</button
+            ><button class="btn o" onclick="go('orgs')">
+              Find Another Organization
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <div>
+            <b class="foot-brand"><span data-logo="24" data-c="#F1EBDD"></span>PawFinder</b
+            ><br /><i>Every Paw Deserves to Be Found.</i><br /><small
+              >Contact: info@pawfinder.example (placeholder)</small
+            >
+          </div>
+          <div>
+            <a onclick="toStart()">Home</a
+            ><a onclick="go('report')">Report a Case</a
+            ><a onclick="go('home', 'about')">About Us</a
+            ><a onclick="go('stats')">Rescue Statistics</a>
+          </div>
+          <div>
+            <a onclick="toStart()">Switch account type</a
+            ><small
+              >© 2026 PawFinder — Thesis prototype. Sample data only.</small
+            >
+          </div>
+        </div>
+      </footer>
+      <dialog id="dlg">
+        <h3>Discard this report?</h3>
+        <p>Entered information will be cleared.</p>
+        <div class="bar end">
+          <button class="btn o" onclick="dlg.close()">Keep editing</button
+          ><button class="btn r" onclick="discard()">Discard</button>
+        </div>
+      </dialog>
+      <dialog id="odlg"></dialog>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
