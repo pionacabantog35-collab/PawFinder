@@ -34,7 +34,7 @@
   <!-- NAV (full width) -->
   <header class="pf-nav">
     <div class="pf-nav-in">
-      <button class="pf-brand" onclick="go('home')" aria-label="PawFinder home">
+      <button class="pf-brand" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="PawFinder home">
         <svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true">
           <path d="M50 95C28 66 14 52 14 36a36 36 0 0172 0c0 16-14 30-36 59z" fill="#245C45"/>
           <circle cx="50" cy="38" r="26" fill="#FAFAF6"/>
@@ -59,7 +59,7 @@
   <!-- HERO (full-bleed image, text on top) -->
   <div class="pf-hero">
     <div class="pf-hero-text">
-      <button id="logoBtn" aria-label="Open PawFinder" onclick="go('home')">
+      <button id="logoBtn" aria-label="PawFinder home" onclick="window.scrollTo({top:0,behavior:'smooth'})">
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <path d="M50 95C28 66 14 52 14 36a36 36 0 0172 0c0 16-14 30-36 59z" fill="#FFFFFF"/>
           <circle cx="50" cy="38" r="26" fill="#245C45"/>
