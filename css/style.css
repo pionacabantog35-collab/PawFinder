@@ -577,3 +577,25 @@ footer a { color: #d8e6dd; display: block; cursor: pointer; }
   .ab-hero { padding: 44px 18px; }
   .ab-steps { grid-template-columns: 1fr; }
 }
+/* ---------- ABOUT US: full-width banner with design ---------- */
+#aboutpage { overflow-x: clip; }
+.ab-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  margin: -24px calc(50% - 50vw) 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 8% 15%, rgba(255, 255, 255, 0.10) 0 130px, transparent 131px),
+    radial-gradient(circle at 92% 90%, rgba(255, 255, 255, 0.08) 0 180px, transparent 181px),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.06) 0 70px, transparent 71px),
+    linear-gradient(150deg, #2f7556 0%, #173d30 100%);
+}
+.ab-hero::before, .ab-hero::after {   /* paw prints */
+  content: ""; position: absolute; z-index: -1; width: 190px; height: 190px; opacity: 0.12;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='white'%3E%3Cellipse cx='50' cy='68' rx='23' ry='19'/%3E%3Cellipse cx='18' cy='45' rx='10' ry='13'/%3E%3Cellipse cx='38' cy='24' rx='10' ry='13'/%3E%3Cellipse cx='62' cy='24' rx='10' ry='13'/%3E%3Cellipse cx='82' cy='45' rx='10' ry='13'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ab-hero::before { left: 6%; bottom: 22px; transform: rotate(-22deg); }
+.ab-hero::after { right: 6%; top: 22px; transform: rotate(22deg); }
+
+@media (max-width: 800px) {
+  .ab-hero::before, .ab-hero::after { width: 90px; height: 90px; opacity: 0.09; }
+}
