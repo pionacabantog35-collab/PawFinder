@@ -208,12 +208,31 @@ function pin(c, sel) {
     popupAnchor: [0, -16],
   });
 }
+/* Which HTML file holds each section */
+const PAGE_FILE = {
+  home: "community.html",
+  report: "community.html",
+  assess: "community.html",
+  orgs: "community.html",
+  summary: "community.html",
+  acct: "community.html",
+  stats: "stats.html",
+};
 function go(p, anchor) {
+  if (p === "home" && anchor === "about") {
+    location.href = "about.html";
+    return;
+  }
+  if (!$(p)) {
+    // The section is on another page: open that page
+    const extra = p === "acct" ? AV : anchor;
+    location.href = PAGE_FILE[p] + "#" + p + (extra ? ":" + extra : "");
+    return;
+  }
+  history.replaceState(null, "", "#" + p + (p === "acct" ? ":" + AV : ""));
   document
     .querySelectorAll("section.page")
     .forEach((s) => s.classList.remove("on"));
-  $("welcome").classList.remove("on");
-  $("welcome").style.display = "none";
   $("app").style.display = "block";
   $(p).classList.add("on");
   window.scrollTo(0, 0);
@@ -1540,7 +1559,7 @@ function updNav() {
   const u = sess(),
     n = document.getElementById("navacct");
   if (n) n.innerHTML = u ? I("layout") + " Dashboard" : "";
-  n.style.display = u ? "" : "none";
+  n && (n.style.display = u ? "" : "none");
   const r = $("rolego");
   if (r)
     r.innerHTML = u
@@ -2329,13 +2348,11 @@ ready.then(() => {
 });
 
 function toStart() {
-  document
-    .querySelectorAll("section.page")
-    .forEach((s) => s.classList.remove("on"));
-  $("app").style.display = "none";
-  const w = $("welcome");
-  w.style.display = "flex";
-  w.classList.add("on");
+  // The landing page is its own file
+  if (!$("welcome")) {
+    location.href = "index.html";
+    return;
+  }
   window.scrollTo(0, 0);
   updNav();
 }
@@ -6567,3 +6584,16 @@ function phMap(id, c, z) {
     .addTo(m);
   return m;
 }
+
+/* Open the correct section when a page loads */
+ready.then(() => {
+  const [p, extra] = location.hash.slice(1).split(":");
+  if ($("stats")) go("stats");
+  else if ($("home")) {
+    const target = PAGE_FILE[p] === "community.html" ? p : "home";
+    if (target === "acct") {
+      AV = extra || "login-org";
+      go("acct");
+    } else go(target, target === "home" ? extra : undefined);
+  }
+});
