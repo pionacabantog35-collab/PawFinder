@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>PawFinder — About Us</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="hd">
+          <button
+            class="brand"
+            onclick="toStart()"
+            aria-label="PawFinder home"
+          >
+            <span data-logo="32"></span>PawFinder
+          </button>
+          <nav>
+            <a onclick="toStart()"><i data-i="house"></i>Home</a
+            ><a onclick="go('home', 'about')"><i data-i="info"></i>About Us</a
+            ><a onclick="go('stats')"
+              ><i data-i="chart-no-axes-combined"></i>Rescue Statistics</a
+            ><a id="navacct" onclick="navAcct()"></a
+            ><button class="btn" onclick="go('report')">
+              <i data-i="file-plus-2"></i>Report a Case
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <section class="page on" id="aboutpage">
+        <div class="wrap">
+          <div id="about">
+            <h2>About Us</h2>
+            <p>
+              PawFinder is a GIS-based reporting and case-monitoring platform.
+              Its mission is to support animal welfare by making it easy for
+              community members to document animals in need. Reports are
+              organized by location and condition and displayed on a map so that
+              areas with many cases become visible. Community members can then
+              discover animal welfare organizations nearby. PawFinder supports
+              coordination only — it does not dispatch rescuers or guarantee
+              that a rescue will take place.
+            </p>
+            <div class="g3">
+              <div class="card">
+                <div class="aic"><i data-i="file-plus-2" data-s="24"></i></div>
+                <h3>Report Animal Cases</h3>
+                <p>
+                  Submit a structured report with photos and an approximate
+                  location.
+                </p>
+              </div>
+              <div class="card">
+                <div class="aic"><i data-i="map-pinned" data-s="24"></i></div>
+                <h3>Visualize Cases Through GIS Mapping</h3>
+                <p>
+                  See markers and heatmaps of reported cases across the
+                  Philippines.
+                </p>
+              </div>
+              <div class="card">
+                <div class="aic"><i data-i="building-2" data-s="24"></i></div>
+                <h3>Discover Rescue Organizations</h3>
+                <p>
+                  Browse nearby rescue groups, shelters, and clinics and open
+                  directions.
+                </p>
+              </div>
+            </div>
+            <p class="muted">
+              <b>Process:</b> Report → condition assessment → find organizations
+              → contact them directly.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap">
+          <div>
+            <b class="foot-brand"><span data-logo="24" data-c="#F1EBDD"></span>PawFinder</b
+            ><br /><i>Every Paw Deserves to Be Found.</i><br /><small
+              >Contact: info@pawfinder.example (placeholder)</small
+            >
+          </div>
+          <div>
+            <a onclick="toStart()">Home</a
+            ><a onclick="go('report')">Report a Case</a
+            ><a onclick="go('home', 'about')">About Us</a
+            ><a onclick="go('stats')">Rescue Statistics</a>
+          </div>
+          <div>
+            <a onclick="toStart()">Switch account type</a
+            ><small
+              >© 2026 PawFinder — Thesis prototype. Sample data only.</small
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
