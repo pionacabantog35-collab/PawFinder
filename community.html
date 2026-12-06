@@ -8,7 +8,7 @@
     />
     <title>PawFinder — Community</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -34,84 +34,70 @@
         </div>
       </header>
 
+      <!-- ===== NEW HOME SECTION ===== -->
       <section class="page" id="home">
-        <div class="wrap">
-          <div class="hero">
-            <div>
+        <div class="hm" id="hm">
+          <!-- left: message + button + legend -->
+          <div class="hm-side">
+            <div class="hm-copy">
               <h1>Help Us Find and Rescue Animals in Need.</h1>
               <p>
                 Report injured, abandoned, sick, or stray animals in your
                 community. Help organize rescue reports and connect communities
                 with animal welfare organizations.
               </p>
-              <div class="bar">
-                <button class="btn" onclick="go('report')">
-                  <i data-i="file-plus-2"></i>Report an Animal</button
-                ><button
-                  class="btn o"
-                  onclick="
-                    document
-                      .getElementById('mapsec')
-                      .scrollIntoView({ behavior: 'smooth' })
-                  "
-                >
-                  <i data-i="map-pinned"></i>Explore Rescue Map
-                </button>
+              <button class="hm-report" type="button" onclick="go('report')">
+                <i data-i="file-plus-2"></i>Report an Animal
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
+            </div>
+
+            <div class="hm-legend">
+              <div class="hm-lg-group">
+                <b>Heat intensity</b>
+                <span class="hm-heat" aria-hidden="true"></span>
+                <span class="hm-heat-l"><span>Low</span><span>Moderate</span><span>High</span></span>
+              </div>
+              <div class="hm-lg-group">
+                <b>Case status</b>
+                <span class="hm-dots">
+                  <span><i class="c-red"></i>Urgent Assistance Needed</span>
+                  <span><i class="c-yel"></i>Needs Assistance</span>
+                  <span><i class="c-blu"></i>Rescue in Progress</span>
+                  <span><i class="c-grn"></i>Successfully Rescued</span>
+                </span>
               </div>
             </div>
-            <div class="center" aria-hidden="true">
-              <span data-logo="150"></span>
-            </div>
           </div>
-          <div id="statcards" hidden></div>
-          <div id="mapsec">
-            <h2>Animal Rescue Case Map</h2>
-            <p class="muted">
-              Explore reported animal cases and identify areas where animals may
-              need assistance.
-            </p>
-            <div class="bar">
-              <input
-                id="msearch"
-                placeholder="Search a location (e.g. Quezon City, Cebu, Davao)"
-                aria-label="Search location"
-              /><button class="btn" onclick="searchLoc()">
-                <i data-i="search"></i>Search</button
-              ><label><input type="checkbox" id="lh" checked />
-                Heatmap</label
-              ><label><input type="checkbox" id="lm" /> Case
-                markers</label
-              ><button class="btn o" onclick="resetMap()">Reset view</button>
+
+          <!-- right: the Philippines map -->
+          <div class="hm-mapwrap" id="mapsec">
+            <h2 class="hm-sr">Animal Rescue Case Map</h2>
+            <div class="hm-tools">
+              <div class="hm-search">
+                <input
+                  id="msearch"
+                  placeholder="Search a location (e.g. Quezon City, Cebu, Davao)"
+                  aria-label="Search location"
+                /><button class="hm-go" type="button" onclick="searchLoc()">
+                  Search
+                </button>
+              </div>
+              <label class="hm-chip"><input type="checkbox" id="lh" checked /><span>Heatmap</span></label>
+              <label class="hm-chip"><input type="checkbox" id="lm" /><span>Case markers</span></label>
+              <button class="hm-chip hm-reset" type="button" onclick="resetMap()">Reset view</button>
             </div>
             <div
-              class="mapbox"
+              class="mapbox hm-map"
               id="homemap"
               role="application"
               aria-label="Animal rescue case map"
             ></div>
-            <div class="lg">
-              <b>Heat intensity:</b
-              ><span><i class="c-low"></i>Low</span
-              ><span><i class="c-mid"></i>Moderate</span
-              ><span><i class="c-high"></i>High</span>
-            </div>
-            <div class="lg">
-              <b>Case status:</b
-              ><span
-                ><i class="c-red"></i>Urgent Assistance
-                Needed</span
-              ><span
-                ><i class="c-yel"></i>Needs Assistance</span
-              ><span
-                ><i class="c-blu"></i>Rescue in Progress</span
-              ><span
-                ><i class="c-grn"></i>Successfully
-                Rescued</span
-              >
-            </div>
           </div>
         </div>
+        <div id="statcards" hidden></div>
       </section>
+      <!-- ===== END HOME SECTION ===== -->
 
       <section class="page" id="acct">
         <div class="wrap">
@@ -436,7 +422,7 @@
           <div>
             <a onclick="toStart()">Home</a
             ><a onclick="go('report')">Report a Case</a
-            ><a onclick="go('home', 'about')">About Us</a
+            ><a onclick="go('home', 'about')">About Us</a>
           </div>
           <div>
             <a onclick="toStart()">Switch account type</a
@@ -460,5 +446,24 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="js/script.js"></script>
+
+    <!-- Home page: fit to screen + Enter to search -->
+    <script>
+      (function () {
+        var hm = document.getElementById('hm');
+        if (!hm) return;
+        function fit() {
+          var h = document.querySelector('header');
+          if (h) hm.style.setProperty('--hd', h.offsetHeight + 'px');
+        }
+        fit();
+        window.addEventListener('resize', fit);
+        window.addEventListener('load', fit);
+        var s = document.getElementById('msearch');
+        if (s) s.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); if (window.searchLoc) searchLoc(); }
+        });
+      })();
+    </script>
   </body>
 </html>
