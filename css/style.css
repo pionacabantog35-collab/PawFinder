@@ -611,7 +611,7 @@ footer a { color: #d8e6dd; display: block; cursor: pointer; }
 /* ---------- background image: sharp on slide 1, melts away on 2 and 3 ---------- */
 .au-bg {
   position: absolute; inset: -5%; z-index: -3;
-  background: url("../images/hero-pets.jpg") center 80% / cover no-repeat;
+  background: url("../images/aboutusdog.jpg") center 80% / cover no-repeat;
   transform: scale(1.02);
   transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
 }
