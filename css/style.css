@@ -929,4 +929,3 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
   .hm-mapwrap { height: 540px; }
   .hm-search { flex-basis: 100%; max-width: none; }
 }
-
