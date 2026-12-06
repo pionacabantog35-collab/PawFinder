@@ -372,6 +372,29 @@ function initHome() {
 function resetMap() {
   fitHome();
 }
+function searchLoc() {
+  const q = $("msearch").value.trim().toLowerCase(),
+    P = {
+      "quezon city": [14.676, 121.044, 13],
+      manila: [14.599, 120.984, 12],
+      cebu: [10.315, 123.885, 12],
+      davao: [7.07, 125.61, 12],
+      baguio: [16.402, 120.596, 13],
+      iloilo: [10.72, 122.56, 12],
+      philippines: [12.5, 122, 6],
+    },
+    k = Object.keys(P).find((x) => q && (x.includes(q) || q.includes(x)));
+  if (!k) {
+    alert(
+      "Location not in the prototype gazetteer. Try: " +
+        Object.keys(P).join(", "),
+    );
+    return;
+  }
+  if (k === "philippines") return fitHome();
+  maps.home.setView([P[k][0], P[k][1]], P[k][2], { animate: false });
+  maps.home.panBy([-homePad() / 2, 0], { animate: false }); // keep the city clear of the glass panel
+}
 function viewCase() {
   go("home", "mapsec");
   setTimeout(() => {
