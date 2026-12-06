@@ -1,7 +1,5 @@
 /* =========================================================
    PawFinder stylesheet
-   1. Base   2. Leaflet map   3. App layout and components
-   4. Landing page   5. Small helpers
    ========================================================= */
 
 /* ---------- 1. BASE ---------- */
@@ -610,7 +608,7 @@ footer a { color: #d8e6dd; display: block; cursor: pointer; }
 
 /* ---------- background image: sharp on slide 1, melts away on 2 and 3 ---------- */
 .au-bg {
-  position: absolute; inset: -5%; z-index: -3;
+  position: absolute; inset: 0; z-index: -3;
   background: url("../images/aboutusdog.jpg") center 80% / cover no-repeat;
   transform: scale(1.02);
   transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
