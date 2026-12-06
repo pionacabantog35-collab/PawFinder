@@ -34,69 +34,66 @@
         </div>
       </header>
 
-      <!-- ===== NEW HOME SECTION ===== -->
-      <section class="page" id="home">
-        <div class="hm" id="hm">
-          <!-- left: message + button + legend -->
-          <div class="hm-side">
-            <div class="hm-copy">
-              <h1>Help Us Find and Rescue Animals in Need.</h1>
-              <p>
-                Report injured, abandoned, sick, or stray animals in your
-                community. Help organize rescue reports and connect communities
-                with animal welfare organizations.
-              </p>
-              <button class="hm-report" type="button" onclick="go('report')">
-                <i data-i="file-plus-2"></i>Report an Animal
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-              </button>
-            </div>
+     <section class="page" id="home">
+  <div class="hm" id="hm">
+    <!-- floating glass panel (left) -->
+    <aside class="hm-panel">
+      <div class="hm-copy">
+        <h1>Help Us Find and Rescue Animals in Need.</h1>
+        <p>
+          Report injured, abandoned, sick, or stray animals in your community.
+          Help organize rescue reports and connect communities with animal
+          welfare organizations.
+        </p>
+        <button class="hm-report" type="button" onclick="go('report')">
+          <i data-i="file-plus-2"></i>Report an Animal
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </div>
 
-            <div class="hm-legend">
-              <div class="hm-lg-group">
-                <b>Heat intensity</b>
-                <span class="hm-heat" aria-hidden="true"></span>
-                <span class="hm-heat-l"><span>Low</span><span>Moderate</span><span>High</span></span>
-              </div>
-              <div class="hm-lg-group">
-                <b>Case status</b>
-                <span class="hm-dots">
-                  <span><i class="c-red"></i>Urgent Assistance Needed</span>
-                  <span><i class="c-yel"></i>Needs Assistance</span>
-                  <span><i class="c-blu"></i>Rescue in Progress</span>
-                  <span><i class="c-grn"></i>Successfully Rescued</span>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <!-- right: the Philippines map -->
-          <div class="hm-mapwrap" id="mapsec">
-            <h2 class="hm-sr">Animal Rescue Case Map</h2>
-            <div class="hm-tools">
-              <div class="hm-search">
-                <input
-                  id="msearch"
-                  placeholder="Search a location (e.g. Quezon City, Cebu, Davao)"
-                  aria-label="Search location"
-                /><button class="hm-go" type="button" onclick="searchLoc()">
-                  Search
-                </button>
-              </div>
-              <label class="hm-chip"><input type="checkbox" id="lh" checked /><span>Heatmap</span></label>
-              <label class="hm-chip"><input type="checkbox" id="lm" /><span>Case markers</span></label>
-              <button class="hm-chip hm-reset" type="button" onclick="resetMap()">Reset view</button>
-            </div>
-            <div
-              class="mapbox hm-map"
-              id="homemap"
-              role="application"
-              aria-label="Animal rescue case map"
-            ></div>
-          </div>
+      <div class="hm-legend">
+        <div class="hm-lg-group">
+          <b>Heat intensity</b>
+          <span class="hm-heat" aria-hidden="true"></span>
+          <span class="hm-heat-l"><span>Low</span><span>Moderate</span><span>High</span></span>
         </div>
-        <div id="statcards" hidden></div>
-      </section>
+        <div class="hm-lg-group">
+          <b>Case status</b>
+          <span class="hm-dots">
+            <span><i class="c-red"></i>Urgent Assistance Needed</span>
+            <span><i class="c-yel"></i>Needs Assistance</span>
+            <span><i class="c-blu"></i>Rescue in Progress</span>
+            <span><i class="c-grn"></i>Successfully Rescued</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- full-screen map -->
+    <div class="hm-mapwrap" id="mapsec">
+      <h2 class="hm-sr">Animal Rescue Case Map</h2>
+      <div
+        class="mapbox hm-map"
+        id="homemap"
+        role="application"
+        aria-label="Animal rescue case map"
+      ></div>
+      <div class="hm-tools">
+        <div class="hm-search">
+          <input
+            id="msearch"
+            placeholder="Search a location (e.g. Quezon City, Cebu, Davao)"
+            aria-label="Search location"
+          /><button class="hm-go" type="button" onclick="searchLoc()">Search</button>
+        </div>
+        <label class="hm-chip"><input type="checkbox" id="lh" checked /><span>Heatmap</span></label>
+        <label class="hm-chip"><input type="checkbox" id="lm" /><span>Case markers</span></label>
+        <button class="hm-chip" type="button" onclick="resetMap()">Reset view</button>
+      </div>
+    </div>
+  </div>
+  <div id="statcards" hidden></div>
+</section>
       <!-- ===== END HOME SECTION ===== -->
 
       <section class="page" id="acct">
