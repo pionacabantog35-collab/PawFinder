@@ -280,19 +280,32 @@ document.querySelectorAll(".steps").forEach((s) => {
     .join("");
 });
 /* HOME */
+function homePad() {
+  const p = document.querySelector(".hm-panel");
+  if (!p || getComputedStyle(p).position !== "absolute") return 0;
+  return Math.round(p.getBoundingClientRect().right - $("hm").getBoundingClientRect().left + 14);
+}
+function fitHome() {
+  const m = maps.home;
+  if (!m) return;
+  m.invalidateSize();
+  const pl = homePad();
+  m.setMinZoom(1);
+  m.fitBounds(PHB, {
+    paddingTopLeft: [pl, pl ? 76 : 130],
+    paddingBottomRight: [16, 16],
+    animate: false,
+  });
+  m.setMinZoom(m.getZoom());
+}
 function initHome() {
   const n = CASES.length;
   $("statcards").innerHTML = [
     ["📋", n + (S.rep ? 1 : 0), "Total Reported Cases"],
-    [
-      "💚",
-      CASES.filter((c) => c.s === "Rescued").length,
-      "Animals Successfully Rescued",
-    ],
+    ["💚", CASES.filter((c) => c.s === "Rescued").length, "Animals Successfully Rescued"],
     [
       "🚨",
-      CASES.filter((c) => c.s === "Urgent" || c.s === "Needs Assistance")
-        .length,
+      CASES.filter((c) => c.s === "Urgent" || c.s === "Needs Assistance").length,
       "Cases Requiring Assistance",
     ],
     ["🏥", ORGS.length, "Active Rescue Organizations"],
@@ -308,15 +321,11 @@ function initHome() {
     $("lh").checked = true;
     $("lm").checked = false;
   }
-  const m = (maps.home = mk("homemap", [12.5, 122], 6));
-  PH.forEach((p) =>
-    L.polygon(p, {
-      color: "#245C45",
-      weight: 1.5,
-      fillColor: "#cfe6d7",
-      fillOpacity: 0.5,
-    }).addTo(m),
-  );
+  const m = (maps.home = phMap("homemap", [12.5, 122], 6, true));
+  m.zoomControl.setPosition("bottomright");
+  m.createPane("heat");
+  m.getPane("heat").style.zIndex = 450;
+  m.getPane("heat").style.pointerEvents = "none";
   const heat = L.layerGroup().addTo(m),
     mkr = L.layerGroup();
   CASES.forEach((c) => {
@@ -327,16 +336,12 @@ function initHome() {
       ).length,
       col = k >= 8 ? "#D94A4A" : k >= 4 ? "#F28C28" : "#f7e27a";
     L.circleMarker(c.ll, {
-      radius: 26,
-      stroke: false,
-      fillColor: col,
-      fillOpacity: 0.28,
+      pane: "heat", interactive: false, radius: 34,
+      stroke: false, fillColor: col, fillOpacity: 0.38,
     }).addTo(heat);
     L.circleMarker(c.ll, {
-      radius: 12,
-      stroke: false,
-      fillColor: col,
-      fillOpacity: 0.35,
+      pane: "heat", interactive: false, radius: 16,
+      stroke: false, fillColor: col, fillOpacity: 0.55,
     }).addTo(heat);
     L.marker(c.ll, { icon: pin(COL[c.s]) })
       .bindPopup(
@@ -352,28 +357,20 @@ function initHome() {
     e.target.checked ? heat.addTo(m) : m.removeLayer(heat);
   $("lm").onchange = (e) =>
     e.target.checked ? mkr.addTo(m) : m.removeLayer(mkr);
+  m.setMaxBounds(PHB.pad(2));   /* room to shift the country away from the panel */
+  fitHome();
+  if (!window.__hmResize) {
+    window.__hmResize = 1;
+    window.addEventListener("resize", () => {
+      clearTimeout(window.__hmT);
+      window.__hmT = setTimeout(() => {
+        if ($("home").classList.contains("on")) fitHome();
+      }, 200);
+    });
+  }
 }
 function resetMap() {
-  maps.home.fitBounds(PHB);
-}
-function searchLoc() {
-  const q = $("msearch").value.trim().toLowerCase(),
-    P = {
-      "quezon city": [14.676, 121.044, 13],
-      manila: [14.599, 120.984, 12],
-      cebu: [10.315, 123.885, 12],
-      davao: [7.07, 125.61, 12],
-      baguio: [16.402, 120.596, 13],
-      iloilo: [10.72, 122.56, 12],
-      philippines: [12.5, 122, 6],
-    },
-    k = Object.keys(P).find((x) => q && (x.includes(q) || q.includes(x)));
-  k
-    ? maps.home.setView([P[k][0], P[k][1]], P[k][2])
-    : alert(
-        "Location not in the prototype gazetteer. Try: " +
-          Object.keys(P).join(", "),
-      );
+  fitHome();
 }
 function viewCase() {
   go("home", "mapsec");
@@ -6505,7 +6502,7 @@ const CITIES = [
     ["VISAYAS", 11.1, 123.4],
     ["MINDANAO", 7.9, 125.0],
   ];
-function phMap(id, c, z) {
+function phMap(id, c, z, dark) {
   const m = L.map(id, {
     zoomAnimation: false,
     zoomSnap: 0.25,
@@ -6514,7 +6511,8 @@ function phMap(id, c, z) {
     maxBoundsViscosity: 1,
     attributionControl: false,
   });
-  m.getContainer().style.background = "#DCE8E2";
+  m.getContainer().style.background = dark ? "#0d2b22" : "#DCE8E2";
+  if (dark) m.getContainer().classList.add("pf-dark");
   m.fitBounds(PHB, { padding: [6, 6] });
   m.setMinZoom(m.getZoom());
   if (z > 6) m.setView(c, z);
@@ -6522,23 +6520,16 @@ function phMap(id, c, z) {
     { type: "MultiPolygon", coordinates: PHC },
     {
       interactive: false,
-      style: {
-        color: "#245C45",
-        weight: 1,
-        fillColor: "#F1EBDD",
-        fillOpacity: 1,
-      },
+      style: dark
+        ? { color: "#9fe0b8", weight: 0.9, opacity: 0.5, fillColor: "#1d4d3b", fillOpacity: 1 }
+        : { color: "#245C45", weight: 1, fillColor: "#F1EBDD", fillOpacity: 1 },
     },
   ).addTo(m);
   const gl = L.layerGroup().addTo(m),
     ll = L.layerGroup().addTo(m),
-    lo = {
-      color: "#245C45",
-      weight: 0.7,
-      opacity: 0.13,
-      dashArray: "2 5",
-      interactive: false,
-    };
+    lo = dark
+      ? { color: "#9fe0b8", weight: 0.6, opacity: 0.08, dashArray: "2 5", interactive: false }
+      : { color: "#245C45", weight: 0.7, opacity: 0.13, dashArray: "2 5", interactive: false };
   const tx = (t, la, ln, cls) =>
     L.marker([la, ln], {
       interactive: false,
@@ -6556,21 +6547,9 @@ function phMap(id, c, z) {
       st = zz <= 6 ? 2 : zz <= 8 ? 1 : zz <= 10 ? 0.25 : zz <= 12 ? 0.1 : 0.02,
       b = m.getBounds();
     for (let i = Math.ceil(b.getWest() / st); i * st <= b.getEast(); i++)
-      L.polyline(
-        [
-          [b.getSouth(), i * st],
-          [b.getNorth(), i * st],
-        ],
-        lo,
-      ).addTo(gl);
+      L.polyline([[b.getSouth(), i * st], [b.getNorth(), i * st]], lo).addTo(gl);
     for (let i = Math.ceil(b.getSouth() / st); i * st <= b.getNorth(); i++)
-      L.polyline(
-        [
-          [i * st, b.getWest()],
-          [i * st, b.getEast()],
-        ],
-        lo,
-      ).addTo(gl);
+      L.polyline([[i * st, b.getWest()], [i * st, b.getEast()]], lo).addTo(gl);
     if (zz <= 6) GROUPS.forEach((g) => tx(g[0], g[1], g[2], "cg"));
     CITIES.forEach((k) => {
       if (zz >= 7 || (k[3] && zz >= 5)) tx(k[0], k[1], k[2], "cc");
