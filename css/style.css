@@ -1003,3 +1003,16 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 .auth .note { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.25); color: #e6f2ea; }
 
 @media (max-width: 480px) { .auth, .auth.wide { padding: 30px 22px 24px; border-radius: 26px; } }
+
+/* Organization dashboard */
+.odash-stats { grid-template-columns: repeat(3, 1fr); }
+.odash-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin: 24px 0 10px; }
+.odash-head h3 { margin: 0; }
+.odash-match { display: inline-flex; align-items: center; gap: 8px; }
+.odash-match > span { width: 70px; height: 8px; border-radius: 99px; background: #eaf3ec; overflow: hidden; }
+.odash-match i { display: block; height: 100%; background: var(--grn); }
+.odash-empty { text-align: center; }
+.odash-empty p { margin: 4px 0 0; color: var(--gray); }
+@media (max-width: 700px) { .odash-stats { grid-template-columns: repeat(2, 1fr); } }
+.odash-match, .odash-stats ~ .tw td:first-child { white-space: nowrap; }
+@media (max-width: 700px) { .odash-match > span { display: none; } }
