@@ -935,3 +935,71 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
   .hm-tools { left: 12px; right: 12px; top: 12px; }
   .hm-search { flex-basis: 100%; max-width: none; }
 }
+/* =========================================================
+   LOGIN / REGISTER — modern glass
+   ========================================================= */
+
+/* full-screen photo behind the glass (only on login / register pages) */
+#acct:has(.auth) {
+  background:
+    linear-gradient(180deg, rgba(13, 43, 34, 0.55), rgba(13, 43, 34, 0.80)),
+    url("../images/hero-pets.jpg") center / cover no-repeat;
+}
+#acct.on:has(.auth) {
+  display: flex; align-items: center; justify-content: center;
+  min-height: calc(100vh - 66px);
+  min-height: calc(100svh - 66px);
+}
+#acct:has(.auth) .wrap { width: 100%; padding: 32px 16px; }
+
+/* the glass card */
+.auth, .auth.wide {
+  display: block;
+  max-width: 420px; margin: 0 auto; padding: 38px 34px 30px;
+  overflow: visible; color: #fff;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.auth.wide { max-width: 720px; }
+
+/* top: just the logo + title (descriptions are hidden = less text) */
+.ap { padding: 0; margin-bottom: 22px; background: none; align-items: center; text-align: center; gap: 6px; }
+.ap h2 { margin: 8px 0 0; font-size: 24px; letter-spacing: -0.02em; }
+.ap p, .ap ul, .af > h2, .af > p[style] { display: none; }
+.af { padding: 0; }
+
+/* fields */
+.auth label { color: #e6f2ea; }
+.auth input, .auth select, .auth textarea {
+  color: #fff; background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.auth input::placeholder, .auth textarea::placeholder { color: rgba(255, 255, 255, 0.55); }
+.auth input:hover, .auth select:hover, .auth textarea:hover { border-color: rgba(255, 255, 255, 0.55); }
+.auth input:focus, .auth select:focus, .auth textarea:focus {
+  background-color: rgba(255, 255, 255, 0.22); border-color: #fff; box-shadow: 0 0 0 4px rgba(159, 224, 184, 0.30);
+}
+.auth select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+.auth select option { color: #173d30; }
+.auth input[type="checkbox"] { accent-color: #9fe0b8; }
+.auth input[type="file"] { padding: 9px 12px; }
+.auth input[type="file"]::file-selector-button { margin-right: 12px; padding: 6px 14px; border: 0; border-radius: 999px; background: #fff; color: #173d30; font-weight: 600; cursor: pointer; }
+.auth .err { color: #ffb4b4; }
+
+/* buttons */
+.auth .btn { width: 100%; justify-content: center; margin-top: 6px; padding: 14px; background: #fff; color: #173d30; }
+.auth .btn:hover { background: #9fe0b8; }
+.auth .btn.o { width: auto; margin: 0; padding: 0 16px; background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.30); }
+.auth .btn.o:hover { background: rgba(255, 255, 255, 0.26); }
+
+/* small links under the form */
+.af > p:not([style]) { margin: 14px 0 0; text-align: center; font-size: 13px; color: #d3e6da; }
+.auth a { color: #fff; }
+.auth .note { background: rgba(255, 255, 255, 0.10); border-color: rgba(255, 255, 255, 0.25); color: #e6f2ea; }
+
+@media (max-width: 480px) { .auth, .auth.wide { padding: 30px 22px 24px; border-radius: 26px; } }
