@@ -1646,7 +1646,7 @@ async function initAcct() {
 }
 function lf(role) {
   const ad = role === "admin";
-  return `<div class="auth"><div class="ap">${logo(60, "#F1EBDD")}<h2>${ad ? "Administrator" : "Organization"} Portal</h2><p>${ad ? "Verify organizations, review flagged reports and monitor platform operations." : "Claim available cases, post rescue progress and manage your services."}</p></div><div class="af"><h2>Welcome back</h2><p style="color:var(--gray);margin:0 0 6px">Log in to continue.</p><form onsubmit="return doLogin('${role}',event)" novalidate><label for="le">Email</label><input id="le" type="email" autocomplete="username"><label for="lp">Password</label><div style="display:flex;gap:6px"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="btn o" onclick="tp('lp',this)" aria-label="Show password">${I("eye")}</button></div><div class="err" id="le_e" role="alert"></div><button class="btn" style="margin-top:8px">${I("log-in")}Log in</button></form>${ad ? "" : '<p><a href="#" onclick="openAcct(\'register\');return false">Register your organization</a></p>'}<p><a href="#" onclick="toStart();return false">Back to start</a> · <a href="#" onclick="go('home');return false">Landing page</a></p><div class="note"><b>Demo accounts (prototype only):</b><br>${ad ? "admin@demo.pawfinder.test · DemoAdmin#2026" : "verified@demo.pawfinder.test (verified) · pending@demo.pawfinder.test (pending) · DemoOrg#2026"}</div></div></div>`;
+  return `<div class="auth"><div class="ap">${logo(60, "#F1EBDD")}<h2>${ad ? "Administrator" : "Organization"} Portal</h2><p>${ad ? "Verify organizations, review flagged reports and monitor platform operations." : "Claim available cases, post rescue progress and manage your services."}</p></div><div class="af"><h2>Welcome back</h2><p style="color:var(--gray);margin:0 0 6px">Log in to continue.</p><div class="note">Prototype: mock sign-in kept in this browser only. It is not production security; real protection needs server-side checks.</div><form onsubmit="return doLogin('${role}',event)" novalidate><label for="le">Email</label><input id="le" type="email" autocomplete="username"><label for="lp">Password</label><div style="display:flex;gap:6px"><input id="lp" type="password" autocomplete="current-password"><button type="button" class="btn o" onclick="tp('lp',this)" aria-label="Show password">${I("eye")}</button></div><div class="err" id="le_e" role="alert"></div><button class="btn" style="margin-top:8px">${I("log-in")}Log in</button></form>${ad ? "" : '<p><a href="#" onclick="openAcct(\'register\');return false">Register your organization</a></p>'}<p><a href="#" onclick="toStart();return false">Back to start</a> · <a href="#" onclick="go('home');return false">Landing page</a></p><div class="note"><b>Demo accounts (prototype only):</b><br>${ad ? "admin@demo.pawfinder.test · DemoAdmin#2026" : "verified@demo.pawfinder.test (verified) · pending@demo.pawfinder.test (pending) · DemoOrg#2026"}</div></div></div>`;
 }
 async function doLogin(role, e) {
   e.preventDefault();
@@ -2113,21 +2113,21 @@ const VW = {
         Pending:
           "Verification is required before claiming cases. You can browse cases and update your profile and documents.",
       }[o.status];
-    return `<div class="card" style="border-left:6px solid ${OST[o.status]}">${I("shield-check")} Verification status: ${tg(o.status, OST[o.status])}<br><small>${msg}${o.rv ? " Note: " + E(o.rv.r) : ""}</small></div><div class="s4">${sc("Available cases", av, "clipboard-list", "Relevant ranked by match")}${sc("Claimed by us", mine.length, "building-2")}${sc("In progress", n("Rescue in Progress"), "navigation")}${sc("Rescued", n("Rescued"), "heart-handshake")}${sc("Unable to rescue", n("Unable to Rescue"), "triangle-alert")}${sc("Resolution", res.length, "chart-no-axes-combined", ms)}</div><h3>Recommended for your services and coverage</h3>${T(
+    return `<div class="card" style="border-left:6px solid ${OST[o.status]}">${I("shield-check")} Verification status: ${tg(o.status, OST[o.status])}<br><small>${msg}${o.rv ? " Note: " + E(o.rv.r) : ""}</small></div><div class="s4 odash-stats">${sc("Available cases", av, "clipboard-list", "Relevant ranked by match")}${sc("Claimed by us", mine.length, "building-2")}${sc("In progress", n("Rescue in Progress"), "navigation")}${sc("Rescued", n("Rescued"), "heart-handshake")}${sc("Unable to rescue", n("Unable to Rescue"), "triangle-alert")}${sc("Resolution", res.length, "chart-no-axes-combined", ms)}</div><div class="odash-head"><h3>Recommended for your services and coverage</h3><button class="btn o sm" onclick="openAcct('o-browse')">View all cases</button></div>${T(
       ["Case", "Condition", "Area", "Match", ""],
       rec.map(([c, s]) =>
         row([
           c.id,
           c.a + " · " + c.c,
           E(c.b),
-          s + "%",
+          `<span class="odash-match"><span><i style="width:${s}%"></i></span><b>${s}%</b></span>`,
           `<button class="btn o sm" onclick="CV='${c.id}';openAcct('o-case')">Details</button>`,
         ]),
       ),
-    )}<h3 style="margin-top:16px">Recent case updates</h3>${T(
+    )}<div class="odash-head"><h3>Recent case updates</h3></div>${ev.length ? T(
       ["Time", "Case", "Change", "Notes"],
       ev.map((h) => row([fd(h.at), h.id, h.from + " → " + h.to, E(h.note)])),
-    )}`;
+    ) : '<div class="card odash-empty"><b>No updates yet</b><p>Claim a case and its progress will show up here.</p></div>'}`;
   },
   "o-browse": (u) =>
     `<h2>Browse Cases</h2><div class="bar"><input placeholder="Search ID, barangay or city" oninput="bf('q',this.value)" aria-label="Search" value="${E(BF.q)}"><select onchange="bf('a',this.value)" aria-label="Animal"><option value="">All animals</option><option>Dog</option><option>Cat</option><option>Other</option></select><select onchange="bf('c',this.value)" aria-label="Condition"><option value="">All conditions</option>${["Injured", "Sick", "Abandoned", "Stray", "Malnourished"].map((x) => `<option>${x}</option>`).join("")}</select><select onchange="bf('s',this.value)" aria-label="Status"><option value="">All statuses</option><option value="Available">Available to claim</option>${STK.map((k) => `<option value="${k}">${STL[k]}</option>`).join("")}</select></div>${canClaim(myOrg(u)) ? "" : '<div class="note">Your organization is not verified: you can browse cases but cannot claim them.</div>'}<div id="blist">${blist(u)}</div>`,
