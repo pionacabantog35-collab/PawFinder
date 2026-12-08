@@ -941,9 +941,7 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 
 /* full-screen photo behind the glass (only on login / register pages) */
 #acct:has(.auth) {
-  background:
-    linear-gradient(180deg, rgba(13, 43, 34, 0.55), rgba(13, 43, 34, 0.80)),
-    url("../images/hero-pets.jpg") center / cover no-repeat;
+  background: #ffffff;
 }
 #acct.on:has(.auth) {
   display: flex; align-items: center; justify-content: center;
