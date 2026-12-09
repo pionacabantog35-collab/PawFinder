@@ -408,27 +408,35 @@
         </div>
       </section>
 
-      <footer>
-        <div class="wrap">
-          <div>
-            <b class="foot-brand"><span data-logo="24" data-c="#F1EBDD"></span>PawFinder</b
-            ><br /><i>Every Paw Deserves to Be Found.</i><br /><small
-              >Contact: info@pawfinder.example</small
-            >
-          </div>
-          <div>
-            <a onclick="toStart()">Home</a
-            ><a onclick="go('report')">Report a Case</a
-            ><a onclick="go('home', 'about')">About Us</a>
-          </div>
-          <div>
-            <a onclick="toStart()">Switch account type</a
-            ><small
-              >© 2026 PawFinder — </small
-            >
+       <footer class="pf-foot">
+    <div class="pf-foot-wave">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 40C260 90 520 90 820 50c260-35 440-30 620 10V90H0z" fill="#2f7556"/><path d="M0 62C300 100 700 90 1000 66c200-16 340-18 440-4V90H0z" fill="#245c45"/></svg>
+    </div>
+    <div class="pf-foot-body">
+      <div class="pf-foot-grid">
+        <div>
+          <span class="pf-foot-name">PawFinder</span>
+          <p>Every Paw Deserves to Be Found.<br />Animal rescue reporting and case monitoring.</p>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <!-- EMAIL: change it in BOTH places -->
+          <a href="mailto:info@pawfinder.example">info@pawfinder.example</a>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <!-- SOCIALS: replace each # with your page link -->
+          <div class="pf-social">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
           </div>
         </div>
-      </footer>
+      </div>
+      <div class="pf-copy">© 2026 PawFinder — By Legaspi, Cabantog and Solivio</div>
+    </div>
+  </footer>
+
       <dialog id="dlg">
         <h3>Discard this report?</h3>
         <p>Entered information will be cleared.</p>
