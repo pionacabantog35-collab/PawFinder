@@ -1161,5 +1161,7 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 }
 .pf-foot { --pf-green: #245c45; --pf-cream: #faf8ef; }
 .streets .cl { display: none; }
+.hm .leaflet-heat-pane { filter: blur(4px); }
+.hm-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(11, 36, 28, 0.92); }
 
 
