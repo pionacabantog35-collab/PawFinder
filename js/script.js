@@ -436,16 +436,13 @@ const F = [
   "rcon",
   "rnotes",
 ];
-function initReport() {
-  if (!maps.rep) {
-    const m = (maps.rep = mk("repmap", [12.5, 122], 5));
-    PH.forEach((p) =>
-      L.polygon(p, {
-        color: "#245C45",
-        weight: 1.5,
-        fillColor: "#cfe6d7",
-        fillOpacity: 0.5,
-      }).addTo(m),
+L.polygon(p, {
+  color: "#245C45",
+  weight: 1.5,
+  fillColor: "#cfe6d7",
+  fillOpacity: 0,
+  interactive: false,
+}).addTo(m),
     );
     m.on("click", (e) => setPin(e.latlng.lat, e.latlng.lng));
 
