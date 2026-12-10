@@ -343,22 +343,40 @@ function initHome() {
       pane: "heat", interactive: false, radius: 16,
       stroke: false, fillColor: col, fillOpacity: 0.55,
     }).addTo(heat);
-    L.marker(c.ll, { icon: pin(COL[c.s]) })
-      .bindPopup(
-        `<b>${c.t}</b><br>Animal: ${c.a}<br>Condition: ${c.c}<br>Reported: ${c.d}<br>Status: <b>${c.s}</b><br><small>Sample data</small>`,
-      )
+        L.marker(c.ll, { icon: pin(COL[c.s]) })
+      .on("click", () =>
+        caseSummary(c.t, [
+          ["Animal", c.a],
+          ["Condition", c.c],
+          ["Reported", c.d],
+          ["Status", `<b style="color:${COL[c.s]}">● ${c.s}</b>`],
+          ["Coordinates", c.ll.join(", ")],
+          ["Note", "Sample data"],
+        ], c.ll))
       .addTo(mkr);
   });
-  if (S.rep && S.rep.ll)
-    L.marker(S.rep.ll, { icon: pin(COL[S.rep.status]) })
-      .bindPopup("<b>Your report (prototype)</b><br>Status: " + S.rep.status)
+  if (S.rep && S.rep.ll) {
+    const r = S.rep, f = r.f;
+    L.marker(r.ll, { icon: pin(COL[r.status]) })
+      .on("click", () =>
+        caseSummary("Your report (prototype)", [
+          ["Reference", r.ref],
+          ["Submitted", r.at],
+          ["Animal", `${f.atype} · ${f.count} · ${f.age}`],
+          ["Condition", f.cond],
+          ["Description", esc(f.desc)],
+          ["Location", esc([f.street, f.brgy, f.city, f.prov].filter(Boolean).join(", "))],
+          ["Status", `<b style="color:${COL[r.status]}">● ${r.status}</b>`],
+        ], r.ll, r.photo))
       .addTo(mkr);
+  }
   $("lh").onchange = (e) =>
     e.target.checked ? heat.addTo(m) : m.removeLayer(heat);
   $("lm").onchange = (e) =>
     e.target.checked ? mkr.addTo(m) : m.removeLayer(mkr);
   m.setMaxBounds(PHB.pad(2));   /* room to shift the country away from the panel */
   fitHome();
+   addStreets(m); 
   if (!window.__hmResize) {
     window.__hmResize = 1;
     window.addEventListener("resize", () => {
@@ -6599,3 +6617,37 @@ ready.then(() => {
     } else go(target, target === "home" ? extra : undefined);
   }
 });
+
+/* Report summary popup for case markers */
+function caseSummary(title, rows, ll, photo) {
+  $("odlg").innerHTML =
+    `<h2>${title}</h2>` +
+    (photo ? `<img src="${photo}" alt="Reported animal" style="max-width:100%;max-height:200px;border-radius:12px">` : "") +
+    `<table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>
+    <div class="bar end">
+      <button class="btn o" onclick="odlg.close()">Close</button>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${ll[0]},${ll[1]}">Get Directions</a>
+    </div>`;
+  $("odlg").showModal();
+}
+
+/* Real roads and street names when zoomed in */
+function addStreets(m) {
+  m.createPane("streets");
+  m.getPane("streets").style.zIndex = 420;
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    pane: "streets",
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
+  });
+  m.setMaxZoom(19);
+  const toggle = () => {
+    const on = m.getZoom() >= 9;
+    if (on) tiles.addTo(m);
+    else m.removeLayer(tiles);
+    m.getContainer().classList.toggle("streets", on);
+  };
+  m.on("zoomend", toggle);
+  m.on("click", (e) => { if (m.getZoom() < 14) m.setView(e.latlng, 14); });
+  toggle();
+}
