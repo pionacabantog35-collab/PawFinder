@@ -6652,3 +6652,11 @@ function addStreets(m) {
   m.options.wheelDebounceTime = 80;      
   toggle();
 }
+/* Send every "About Us" link to the landing page section */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest("a, button");
+  if (!link || link.id === "navAbout" || link.textContent.trim() !== "About Us") return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  location.href = "index.html#about";
+}, true);
