@@ -439,6 +439,7 @@ const F = [
 function initReport() {
   if (!maps.rep) {
     const m = (maps.rep = mk("repmap", [12.5, 122], 5));
+    addStreets(m, 0); // show real roads and place names right away
     PH.forEach((p) =>
       L.polygon(p, {
   color: "#245C45",
@@ -6634,7 +6635,7 @@ function caseSummary(title, rows, ll, photo) {
 
 /* Real roads and street names when zoomed in */
 /* Real roads when zoomed in, darker outside the PH outline */
-function addStreets(m) {
+function addStreets(m, minZ = 9) {
   m.createPane("streets");
   m.getPane("streets").style.zIndex = 420;
   m.createPane("mask");
@@ -6664,7 +6665,7 @@ function addStreets(m) {
   m.options.wheelDebounceTime = 80;
 
   const toggle = () => {
-    const on = m.getZoom() >= 9;
+    const on = m.getZoom() >= minZ;
     if (on) {
       tiles.addTo(m);
       mask.addTo(m);
