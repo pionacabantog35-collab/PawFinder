@@ -451,36 +451,7 @@
       <dialog id="odlg"></dialog>
     </div>
 
-    <!-- 1. Leaflet -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-
-    <!-- 2. Map fix: runs BEFORE script.js. Tracks every map, puts OpenStreetMap
-         (with roads) on the Location map, and fixes maps that were created
-         while hidden (the cause of blank maps). -->
-    <script>
-      window.__pfMaps = [];
-      L.Map.addInitHook(function () {
-        var map = this;
-        window.__pfMaps.push(map);
-        setTimeout(function () {
-          if (map.getContainer().id === 'repmap') {
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-              maxZoom: 19,
-              attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-            }).addTo(map);
-          }
-        }, 0);
-      });
-      setInterval(function () {
-        window.__pfMaps.forEach(function (m) {
-          var c = m.getContainer();
-          if (c.offsetWidth > 0 && m.getSize().x !== c.offsetWidth) m.invalidateSize();
-        });
-      }, 400);
-    </script>
-
-    <!-- 3. Chart.js and your main script (loaded once only) -->
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="js/script.js"></script>
 
@@ -506,12 +477,12 @@
     <!-- "Other" animal type: show text input -->
     <script>
       (function () {
-        var animalType = document.getElementById('atype');
-        var otherAnimal = document.getElementById('otherAnimal');
+        const animalType = document.getElementById('animalType');
+        const otherAnimal = document.getElementById('otherAnimal');
         if (!animalType || !otherAnimal) return;
 
-        animalType.addEventListener('change', function () {
-          var isOther = animalType.value === 'Other';
+        animalType.addEventListener('change', () => {
+          const isOther = animalType.value === 'Other';
           otherAnimal.style.display = isOther ? 'block' : 'none';
           otherAnimal.required = isOther;
           if (!isOther) otherAnimal.value = '';
