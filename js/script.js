@@ -6632,24 +6632,48 @@ function caseSummary(title, rows, ll, photo) {
 }
 
 /* Real roads and street names when zoomed in */
+/* Real roads when zoomed in, darker outside the PH outline */
 function addStreets(m) {
   m.createPane("streets");
   m.getPane("streets").style.zIndex = 420;
+  m.createPane("mask");
+  m.getPane("mask").style.zIndex = 430;
+  m.getPane("mask").style.pointerEvents = "none";
+
   const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     pane: "streets",
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> contributors',
   });
+
+  // big rectangle with the Philippines cut out as holes
+  const world = [[-10, 90], [-10, 160], [35, 160], [35, 90]];
+  const islands = PHC.map((p) => p[0].map(([lng, lat]) => [lat, lng]));
+  const mask = L.polygon([world, ...islands], {
+    renderer: L.svg({ pane: "mask", padding: 1 }),
+    interactive: false,
+    color: "#9fe0b8",
+    weight: 1.5,
+    fillColor: "#0d2b22",
+    fillOpacity: 0.7,   // higher = darker outside
+  });
+
   m.setMaxZoom(19);
+  m.options.wheelPxPerZoomLevel = 120;
+  m.options.wheelDebounceTime = 80;
+
   const toggle = () => {
     const on = m.getZoom() >= 9;
-    if (on) tiles.addTo(m);
-    else m.removeLayer(tiles);
+    if (on) {
+      tiles.addTo(m);
+      mask.addTo(m);
+    } else {
+      m.removeLayer(tiles);
+      m.removeLayer(mask);
+    }
     m.getContainer().classList.toggle("streets", on);
   };
   m.on("zoomend", toggle);
-   m.options.wheelPxPerZoomLevel = 120;   
-  m.options.wheelDebounceTime = 80;      
   toggle();
 }
 /* Send every "About Us" link to the landing page section */
