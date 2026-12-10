@@ -334,6 +334,9 @@
         }, { passive: true });
 
         set(0);
+        window.addEventListener('load', function () {
+  if (location.hash === '#about') setTimeout(function () { pfScroll('about'); }, 300);
+});
       })();
     </script>
   </body>
