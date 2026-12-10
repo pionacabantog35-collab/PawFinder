@@ -451,7 +451,7 @@
       <dialog id="odlg"></dialog>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="js/script.js"></script>
 
@@ -470,6 +470,22 @@
         var s = document.getElementById('msearch');
         if (s) s.addEventListener('keydown', function (e) {
           if (e.key === 'Enter') { e.preventDefault(); if (window.searchLoc) searchLoc(); }
+        });
+      })();
+    </script>
+
+    <!-- "Other" animal type: show text input -->
+    <script>
+      (function () {
+        const animalType = document.getElementById('animalType');
+        const otherAnimal = document.getElementById('otherAnimal');
+        if (!animalType || !otherAnimal) return;
+
+        animalType.addEventListener('change', () => {
+          const isOther = animalType.value === 'Other';
+          otherAnimal.style.display = isOther ? 'block' : 'none';
+          otherAnimal.required = isOther;
+          if (!isOther) otherAnimal.value = '';
         });
       })();
     </script>
