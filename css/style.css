@@ -1035,9 +1035,7 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 .odash-match, .odash-stats ~ .tw td:first-child { white-space: nowrap; }
 @media (max-width: 700px) { .odash-match > span { display: none; } }
 /* =========================================================
-   LANDING v2 — paste this at the very BOTTOM of css/style.css
-   (it overrides the old landing rules, so nothing else has to be deleted)
-   Hero = About Us look  ->  user types  ->  click-through About section
+   LANDING (mas ok ver hehe)
    ========================================================= */
 
 #welcome {
@@ -1118,8 +1116,17 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 
 /* ---------- 3. ABOUT US inside the landing page ---------- */
 #welcome .au {
-  --hd: var(--navh);            /* the About stage fills the screen under the nav */
+  --hd: var(--navh);          
   scroll-margin-top: var(--navh);
+     overflow: hidden;
+}
+
+#welcome .au-track {
+  overflow: hidden !important;
+}
+
+#welcome .au-slide {
+  overflow: hidden !important;
 }
 .au-eyebrow { margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--mint); }
 .au-intro .au-lead {
