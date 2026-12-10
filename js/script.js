@@ -6648,6 +6648,7 @@ function addStreets(m) {
     m.getContainer().classList.toggle("streets", on);
   };
   m.on("zoomend", toggle);
-  m.on("click", (e) => { if (m.getZoom() < 14) m.setView(e.latlng, 14); });
+   m.options.wheelPxPerZoomLevel = 120;   
+  m.options.wheelDebounceTime = 80;      
   toggle();
 }
