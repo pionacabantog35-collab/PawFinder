@@ -436,7 +436,11 @@ const F = [
   "rcon",
   "rnotes",
 ];
-L.polygon(p, {
+function initReport() {
+  if (!maps.rep) {
+    const m = (maps.rep = mk("repmap", [12.5, 122], 5));
+    PH.forEach((p) =>
+      L.polygon(p, {
   color: "#245C45",
   weight: 1.5,
   fillColor: "#cfe6d7",
