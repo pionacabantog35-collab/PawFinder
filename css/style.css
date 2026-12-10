@@ -1116,31 +1116,48 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 
 /* ---------- 3. ABOUT US inside the landing page ---------- */
 #welcome .au {
-  --hd: var(--navh);          
+  --hd: var(--navh);
   scroll-margin-top: var(--navh);
-     overflow: hidden;
+  overflow: visible;
 }
 
 #welcome .au-track {
-  overflow: hidden !important;
+  overflow: visible;
 }
 
 #welcome .au-slide {
-  overflow: hidden !important;
+  overflow: visible;
 }
-.au-eyebrow { margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--mint); }
+
+.au-eyebrow {
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mint);
+}
+
 .au-intro .au-lead {
   max-width: 17ch;
   font-size: clamp(34px, 6vw, 88px);
-  font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
   text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
 }
-.au-icon .ic { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- FOOTER: blend with the dark About section above it ---------- */
-.pf-foot { background: #0f2a21; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pf-scroll .ic { animation: none; }
+.au-icon .ic {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
+
+/* ---------- FOOTER ---------- */
+.pf-foot {
+  background: #0f2a21;
+}
+
 
