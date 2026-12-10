@@ -1159,5 +1159,7 @@ label.hm-chip:has(input:checked)::before { background: var(--mint); border-color
 .pf-foot {
   background: #0f2a21;
 }
+.pf-foot { --pf-green: #245c45; --pf-cream: #faf8ef; }
+.streets .cl { display: none; }
 
 
